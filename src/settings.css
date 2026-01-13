@@ -1,0 +1,119 @@
+:root{
+  --bg: #e4eff5;       /* light page background */
+  --ink: #0a2230;      /* dark text */
+  --muted: #6b8794;    /* helper text */
+  --brand: #0b4a63;    /* buttons/links */
+  --card: #ffffff;     /* card bg */
+  --line: #d9e3ea;     /* borders */
+}
+
+* { box-sizing: border-box; }
+
+.settings-page{
+  min-height: calc(100dvh - 120px);
+  padding: 48px 24px;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.settings-title{
+  width: 100%;
+  max-width: 980px;
+  margin: 0 0 16px;
+  font-size: clamp(24px, 2.6vw, 36px);
+  color: var(--ink);
+  font-weight: 800;
+}
+
+.settings-card{
+  width: 100%;
+  max-width: 980px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(16, 46, 69, .08);
+  padding: 24px;
+}
+
+.grid-2{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.field{
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field label{
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.field input[type="text"],
+.field input[type="email"],
+.field input:not([type]),
+.field textarea{
+  appearance: none;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 16px;
+  color: var(--ink);
+  background: #fff;
+  outline: none;
+  transition: border-color .15s, box-shadow .15s;
+}
+
+.field input:focus,
+.field textarea:focus{
+  border-color: #9ecde1;
+  box-shadow: 0 0 0 3px rgba(11, 74, 99, .15);
+}
+
+.field input[type="file"]{
+  padding: 10px;
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  background: #fafcfd;
+}
+
+.hint{
+  margin: -4px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.actions{
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.btn{
+  padding: 10px 18px;
+  background: var(--brand);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn[disabled]{ opacity: .6; cursor: default; }
+
+.msg{
+  font-size: 14px;
+}
+.msg.ok{ color: #1a7f55; }
+.msg.err{ color: #b3261e; }
+
+@media (max-width: 840px){
+  .grid-2{ grid-template-columns: 1fr; }
+  .settings-card{ padding: 16px; }
+}
