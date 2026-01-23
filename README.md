@@ -4,8 +4,6 @@ A lightweight **admin dashboard** for a public website (**Mameve**).
 Admins edit content in **slowAdmin**; the public site **mameve** reads it.  
 Backend is handled by **Supabase** (Postgres, Auth, Storage).
 
-> Live demo / screenshots: _(add links or images here)_
-
 ---
 
 ##  Features
